@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RB Technologie | Admin Dashboard</title><link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="index.html"><span class="brand-mark">RB</span><span><b>RB TECHNOLOGIE</b><small>ADMIN PANEL</small></span></a>
+    <p class="nav-label">WORKSPACE</p>
+    <a class="nav-item active" href="#overview">▦ &nbsp; Overview</a>
+    <a class="nav-item" href="#media">▧ &nbsp; Core media</a>
+    <a class="nav-item" href="#extra-media">＋ &nbsp; Extra blocks</a>
+    <a class="nav-item" href="#details">⚙ &nbsp; Business details</a>
+    <a class="nav-item" href="index.html" target="_blank">↗ &nbsp; View website</a>
+    <div class="sidebar-bottom">
+      <button id="logout-btn" class="logout-button" type="button">⎋ &nbsp; Logout</button>
+      <div style="margin-top:10px;"><span class="status-dot"></span> Website content manager</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">RB TECHNOLOGIE / WORKSPACE</p><h1>Admin Dashboard</h1></div>
+      <div class="topbar-actions">
+        <a class="view-button" href="index.html" target="_blank">View website ↗</a>
+        <button id="logout-btn-top" class="view-button" type="button">Logout</button>
+      </div>
+    </header>
+
+    <section id="overview" class="welcome">
+      <div><span class="welcome-tag">CONTROL CENTER</span><h2>Welcome back!</h2><p>Manage your core images, videos, business details, and add new media blocks anytime.</p></div>
+      <div class="welcome-mark">RB</div>
+    </section>
+
+    <section class="stats">
+      <article><span>CORE IMAGE SLOTS</span><strong id="stat-images">5</strong><small>Banner, about, 3 gallery images</small></article>
+      <article><span>VIDEO SLOTS</span><strong id="stat-videos">1</strong><small>Showcase + extra videos</small></article>
+      <article><span>EXTRA BLOCKS</span><strong id="stat-extra">0</strong><small>Custom added media blocks</small></article>
+    </section>
+
+    <!-- Core Fixed Media -->
+    <section id="media" class="panel">
+      <div class="panel-heading">
+        <div><p class="eyebrow">CONTENT MANAGEMENT</p><h2>Core Images &amp; Video</h2><p>Upload your own files to replace the default placeholder visuals.</p></div>
+        <span class="pill">MEDIA MANAGER</span>
+      </div>
+      <div class="media-grid">
+        <article class="media-card">
+          <div class="preview" id="preview-hero"></div>
+          <div class="media-info"><h3>Home banner image</h3><p>Large image shown at the top of the website.</p><label class="upload-button" for="file-hero">Choose image</label><input id="file-hero" type="file" accept="image/*" data-slot="hero"><button class="save-button" data-save="hero">Save banner</button><button class="clear-button" data-clear="hero">Reset</button></div>
+        </article>
+        <article class="media-card">
+          <div class="preview" id="preview-about"></div>
+          <div class="media-info"><h3>About section image</h3><p>Photo displayed beside the company introduction.</p><label class="upload-button" for="file-about">Choose image</label><input id="file-about" type="file" accept="image/*" data-slot="about"><button class="save-button" data-save="about">Save image</button><button class="clear-button" data-clear="about">Reset</button></div>
+        </article>
+        <article class="media-card">
+          <div class="preview" id="preview-gallery1"></div>
+          <div class="media-info"><h3>Gallery image 1</h3><p>Computer and laptop service.</p><label class="upload-button" for="file-gallery1">Choose image</label><input id="file-gallery1" type="file" accept="image/*" data-slot="gallery1"><button class="save-button" data-save="gallery1">Save image</button><button class="clear-button" data-clear="gallery1">Reset</button></div>
+        </article>
+        <article class="media-card">
+          <div class="preview" id="preview-gallery2"></div>
+          <div class="media-info"><h3>Gallery image 2</h3><p>CCTV camera installation.</p><label class="upload-button" for="file-gallery2">Choose image</label><input id="file-gallery2" type="file" accept="image/*" data-slot="gallery2"><button class="save-button" data-save="gallery2">Save image</button><button class="clear-button" data-clear="gallery2">Reset</button></div>
+        </article>
+        <article class="media-card">
+          <div class="preview" id="preview-gallery3"></div>
+          <div class="media-info"><h3>Gallery image 3</h3><p>Networking solutions.</p><label class="upload-button" for="file-gallery3">Choose image</label><input id="file-gallery3" type="file" accept="image/*" data-slot="gallery3"><button class="save-button" data-save="gallery3">Save image</button><button class="clear-button" data-clear="gallery3">Reset</button></div>
+        </article>
+        <article class="media-card">
+          <div class="preview video-preview" id="preview-video"></div>
+          <div class="media-info"><h3>Showcase video</h3><p>Upload an MP4/WebM video to the website showcase.</p><label class="upload-button" for="file-video">Choose video</label><input id="file-video" type="file" accept="video/mp4,video/webm,video/ogg" data-slot="video"><button class="save-button" data-save="video">Save video</button><button class="clear-button" data-clear="video">Reset</button></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Dynamic Extra Media Blocks -->
+    <section id="extra-media" class="panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">EXPANDABLE GALLERY</p>
+          <h2>Add Multiple Image &amp; Video Blocks</h2>
+          <p>Create as many extra image or video blocks as you need. They will automatically appear on the public website.</p>
+        </div>
+        <div class="add-block-actions">
+          <button id="add-image-block" class="save-button" type="button">+ Add Image Block</button>
+          <button id="add-video-block" class="upload-button" type="button">+ Add Video Block</button>
+        </div>
+      </div>
+      <div id="extra-media-grid" class="media-grid"></div>
+      <p id="extra-empty-msg" class="hint">No extra blocks yet. Click <strong>+ Add Image Block</strong> or <strong>+ Add Video Block</strong> to add new content.</p>
+    </section>
+
+    <section id="details" class="panel details-panel">
+      <div class="panel-heading"><div><p class="eyebrow">COMPANY PROFILE</p><h2>Business details</h2><p>Edit the contact information displayed on the public website.</p></div></div>
+      <form id="details-form" class="details-form">
+        <label>Primary phone<input name="phone" value="98416 54316" required></label>
+        <label>Alternate phone<input name="phone2" value="75025 98143"></label>
+        <label>Email address<input name="email" type="email" value="rbtechnologie2008@gmail.com" required></label>
+        <label class="wide">Business address<textarea name="address" rows="2">16/73, L.I.G-1, T.N.H.B Colony, 11th St, Velachery-42, Chennai.</textarea></label>
+        <div class="wide form-actions"><button class="save-button" type="submit">Save business details</button><span id="details-status" role="status"></span></div>
+      </form>
+    </section>
+
+    <footer>RB TECHNOLOGIE ADMIN · Keep your business content up to date.</footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="admin.js"></script>
+</body></html>
